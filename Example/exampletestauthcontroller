@@ -1,0 +1,16 @@
+@SpringBootTest
+@AutoConfigureMockMvc
+class AuthControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void testRegister() throws Exception {
+        mockMvc.perform(post("/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"email\":\"test@example.com\",\"password\":\"secret123\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.email").value("test@example.com"));
+    }
+}
